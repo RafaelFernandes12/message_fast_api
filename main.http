@@ -1,0 +1,63 @@
+### 
+
+@baseUrl = http://127.0.0.1:8000
+@searchCreatedAt = 2026-03-10T12:00:00Z
+@searchText = hello from kulala
+
+
+### Root
+
+GET {{baseUrl}}/ HTTP/1.1
+Accept: application/json
+
+
+### Health Check
+
+GET {{baseUrl}}/health HTTP/1.1
+Accept: application/json
+
+
+### Create Message
+
+POST {{baseUrl}}/messages/ HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "text": "hello 3"
+}
+
+
+### Get All Messages
+
+GET {{baseUrl}}/messages/?limit=100 HTTP/1.1
+Accept: application/json
+
+
+### Get Message By ID
+
+GET {{baseUrl}}/messages/69b035ecbe3691fa06e42b9d HTTP/1.1
+Accept: application/json
+
+
+### Get By Text And CreatedAt
+
+GET {{baseUrl}}/messages/search/?text=hello 3&created_at=2026-03-10T15:17:00.237000 HTTP/1.1
+Accept: application/json
+
+
+### Update Message (PUT)
+
+PUT {{baseUrl}}/messages/69b035ecbe3691fa06e42b9d HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "text": "updated text 3"
+}
+
+
+### Delete Message
+
+DELETE {{baseUrl}}/messages/69b035ecbe3691fa06e42b9d HTTP/1.1
+Accept: application/json
